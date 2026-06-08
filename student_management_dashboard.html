@@ -1,0 +1,222 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.dash{padding:1rem 0}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.top-bar h1{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.top-bar span{font-size:12px;color:var(--color-text-secondary)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:1.25rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.85rem 1rem}
+.stat .label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.stat .val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat .sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.section-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:.65rem;letter-spacing:.02em}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem;margin-bottom:1rem}
+.bar-wrap{margin-bottom:.5rem}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.bar-track{background:var(--color-background-secondary);border-radius:99px;height:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .6s ease}
+.student-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.student-row:last-child{border-bottom:none}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.info{flex:1;min-width:0}
+.info .name{font-size:13px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .course{font-size:11px;color:var(--color-text-secondary)}
+.cgpa-badge{font-size:12px;font-weight:500;padding:3px 8px;border-radius:99px;flex-shrink:0}
+.good{background:#EAF3DE;color:#3B6D11}
+.mid{background:#FAEEDA;color:#854F0B}
+.low{background:#FCEBEB;color:#A32D2D}
+.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:1rem}
+.action-btn{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:.75rem .85rem;background:var(--color-background-primary);cursor:pointer;text-align:left;transition:background .15s}
+.action-btn:hover{background:var(--color-background-secondary)}
+.action-btn .icon{font-size:20px;color:var(--color-text-secondary);margin-bottom:6px}
+.action-btn .btn-label{font-size:13px;font-weight:500;color:var(--color-text-primary);display:block}
+.action-btn .btn-sub{font-size:11px;color:var(--color-text-secondary)}
+.gender-row{display:flex;align-items:center;gap:8px;margin-bottom:.5rem}
+.gender-row .glabel{font-size:12px;color:var(--color-text-secondary);width:56px}
+.gender-row .gbar{flex:1;height:10px;border-radius:99px;overflow:hidden;background:var(--color-background-secondary)}
+.gender-row .gfill{height:100%;border-radius:99px}
+.gender-row .gpct{font-size:12px;color:var(--color-text-secondary);width:32px;text-align:right}
+</style>
+
+<div class="dash">
+  <div class="top-bar">
+    <h1><i class="ti ti-school" aria-hidden="true" style="font-size:18px;vertical-align:-2px;margin-right:6px"></i>Student Dashboard</h1>
+    <span id="datestamp"></span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="label"><i class="ti ti-users" aria-hidden="true"></i> Total Students</div>
+      <div class="val" id="total">0</div>
+      <div class="sub">Enrolled</div>
+    </div>
+    <div class="stat">
+      <div class="label"><i class="ti ti-star" aria-hidden="true"></i> Avg CGPA</div>
+      <div class="val" id="avgcgpa">0.0</div>
+      <div class="sub">Out of 10</div>
+    </div>
+    <div class="stat">
+      <div class="label"><i class="ti ti-trophy" aria-hidden="true"></i> Top CGPA</div>
+      <div class="val" id="topcgpa">0.0</div>
+      <div class="sub" id="topname">—</div>
+    </div>
+    <div class="stat">
+      <div class="label"><i class="ti ti-book" aria-hidden="true"></i> Courses</div>
+      <div class="val" id="courses">0</div>
+      <div class="sub">Unique</div>
+    </div>
+  </div>
+
+  <p class="section-title">Quick Actions</p>
+  <div class="action-grid">
+    <button class="action-btn" onclick="sendPrompt('Add a new student to the system')">
+      <div class="icon"><i class="ti ti-user-plus" aria-hidden="true"></i></div>
+      <span class="btn-label">Add Student</span>
+      <span class="btn-sub">Create new record ↗</span>
+    </button>
+    <button class="action-btn" onclick="sendPrompt('Show all students in the system')">
+      <div class="icon"><i class="ti ti-list" aria-hidden="true"></i></div>
+      <span class="btn-label">View All</span>
+      <span class="btn-sub">See all records ↗</span>
+    </button>
+    <button class="action-btn" onclick="sendPrompt('Search for a student by name or ID')">
+      <div class="icon"><i class="ti ti-search" aria-hidden="true"></i></div>
+      <span class="btn-label">Search</span>
+      <span class="btn-sub">Find a student ↗</span>
+    </button>
+    <button class="action-btn" onclick="sendPrompt('Show student statistics and CGPA analysis')">
+      <div class="icon"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+      <span class="btn-label">Statistics</span>
+      <span class="btn-sub">View analytics ↗</span>
+    </button>
+  </div>
+
+  <p class="section-title">CGPA Distribution</p>
+  <div class="card" id="cgpa-bars">
+    <div class="bar-wrap">
+      <div class="bar-label"><span>Excellent (8–10)</span><span id="ex-count">0</span></div>
+      <div class="bar-track"><div class="bar-fill" id="ex-bar" style="background:#639922;width:0%"></div></div>
+    </div>
+    <div class="bar-wrap" style="margin-top:.65rem">
+      <div class="bar-label"><span>Good (6–7.9)</span><span id="gd-count">0</span></div>
+      <div class="bar-track"><div class="bar-fill" id="gd-bar" style="background:#EF9F27;width:0%"></div></div>
+    </div>
+    <div class="bar-wrap" style="margin-top:.65rem">
+      <div class="bar-label"><span>Average (4–5.9)</span><span id="av-count">0</span></div>
+      <div class="bar-track"><div class="bar-fill" id="av-bar" style="background:#D85A30;width:0%"></div></div>
+    </div>
+    <div class="bar-wrap" style="margin-top:.65rem">
+      <div class="bar-label"><span>Below (0–3.9)</span><span id="bl-count">0</span></div>
+      <div class="bar-track"><div class="bar-fill" id="bl-bar" style="background:#E24B4A;width:0%"></div></div>
+    </div>
+  </div>
+
+  <p class="section-title">Gender Breakdown</p>
+  <div class="card" id="gender-card">
+    <div class="gender-row">
+      <span class="glabel">Male</span>
+      <div class="gbar"><div class="gfill" id="mbar" style="background:#378ADD;width:0%"></div></div>
+      <span class="gpct" id="mpct">0%</span>
+    </div>
+    <div class="gender-row">
+      <span class="glabel">Female</span>
+      <div class="gbar"><div class="gfill" id="fbar" style="background:#D4537E;width:0%"></div></div>
+      <span class="gpct" id="fpct">0%</span>
+    </div>
+    <div class="gender-row">
+      <span class="glabel">Other</span>
+      <div class="gbar"><div class="gfill" id="obar" style="background:#7F77DD;width:0%"></div></div>
+      <span class="gpct" id="opct">0%</span>
+    </div>
+  </div>
+
+  <p class="section-title">Recent Students</p>
+  <div class="card" id="student-list">
+    <p style="font-size:13px;color:var(--color-text-secondary);text-align:center;padding:.5rem 0">Add students via the C++ program to see them here</p>
+  </div>
+
+  <div style="text-align:center;margin-top:.5rem">
+    <button style="border:none;background:none;font-size:12px;color:var(--color-text-secondary);cursor:pointer" onclick="loadDemo()">
+      <i class="ti ti-refresh" aria-hidden="true"></i> Load demo data
+    </button>
+  </div>
+</div>
+
+<script>
+const COLORS=['#EEEDFE','#E1F5EE','#FAECE7','#E6F1FB','#FAEEDA'];
+const TCOLS=['#3C3489','#085041','#4A1B0C','#042C53','#633806'];
+
+function initials(name){return name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+
+function render(students){
+  const n=students.length;
+  document.getElementById('total').textContent=n;
+  if(!n)return;
+
+  const avg=students.reduce((a,s)=>a+s.cgpa,0)/n;
+  document.getElementById('avgcgpa').textContent=avg.toFixed(1);
+
+  const top=students.reduce((a,s)=>s.cgpa>a.cgpa?s:a,students[0]);
+  document.getElementById('topcgpa').textContent=top.cgpa.toFixed(1);
+  document.getElementById('topname').textContent=top.name.split(' ')[0];
+
+  const uniqueCourses=new Set(students.map(s=>s.course)).size;
+  document.getElementById('courses').textContent=uniqueCourses;
+
+  const ex=students.filter(s=>s.cgpa>=8).length;
+  const gd=students.filter(s=>s.cgpa>=6&&s.cgpa<8).length;
+  const av=students.filter(s=>s.cgpa>=4&&s.cgpa<6).length;
+  const bl=students.filter(s=>s.cgpa<4).length;
+  const setBar=(id,cnt)=>{
+    document.getElementById(id+'-count').textContent=cnt;
+    document.getElementById(id+'-bar').style.width=(n?Math.round(cnt/n*100):0)+'%';
+  };
+  setBar('ex',ex);setBar('gd',gd);setBar('av',av);setBar('bl',bl);
+
+  const male=students.filter(s=>['m','male'].includes(s.gender.toLowerCase())).length;
+  const female=students.filter(s=>['f','female'].includes(s.gender.toLowerCase())).length;
+  const other=n-male-female;
+  const gPct=v=>n?Math.round(v/n*100):0;
+  document.getElementById('mbar').style.width=gPct(male)+'%';
+  document.getElementById('fbar').style.width=gPct(female)+'%';
+  document.getElementById('obar').style.width=gPct(other)+'%';
+  document.getElementById('mpct').textContent=gPct(male)+'%';
+  document.getElementById('fpct').textContent=gPct(female)+'%';
+  document.getElementById('opct').textContent=gPct(other)+'%';
+
+  const list=document.getElementById('student-list');
+  list.innerHTML='';
+  students.slice(-5).reverse().forEach((s,i)=>{
+    const badge=s.cgpa>=8?'good':s.cgpa>=6?'mid':'low';
+    const ci=i%COLORS.length;
+    list.innerHTML+=`<div class="student-row">
+      <div class="avatar" style="background:${COLORS[ci]};color:${TCOLS[ci]}">${initials(s.name)}</div>
+      <div class="info">
+        <div class="name">${s.name}</div>
+        <div class="course">${s.course} · ${s.gender}</div>
+      </div>
+      <span class="cgpa-badge ${badge}">${s.cgpa.toFixed(1)}</span>
+    </div>`;
+  });
+}
+
+function loadDemo(){
+  const demo=[
+    {name:'Arun Kumar',age:20,gender:'M',course:'CSE',cgpa:9.1},
+    {name:'Priya Devi',age:21,gender:'F',course:'ECE',cgpa:8.4},
+    {name:'Ravi Shankar',age:22,gender:'M',course:'CSE',cgpa:7.2},
+    {name:'Meena Lakshmi',age:20,gender:'F',course:'IT',cgpa:6.8},
+    {name:'Karthik Raja',age:23,gender:'M',course:'MECH',cgpa:5.5},
+    {name:'Divya Sri',age:21,gender:'F',course:'CSE',cgpa:9.4},
+    {name:'Surya Vel',age:22,gender:'M',course:'EEE',cgpa:4.2},
+  ];
+  render(demo);
+}
+
+const now=new Date();
+document.getElementById('datestamp').textContent=now.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+
+loadDemo();
+</script>
